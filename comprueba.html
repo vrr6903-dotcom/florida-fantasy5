@@ -76,6 +76,31 @@
   <a class="tab-btn-estadisticas activo" href="comprueba.html">🎯 Comprueba tu combinación</a>
 </div>
 <style>
+.ayuda-pestana { margin:0 0 16px; }
+.ayuda-pestana > summary { display:inline-flex; align-items:center; gap:6px; cursor:pointer; list-style:none; padding:8px 14px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:20px; color:#1d4ed8; font-weight:600; font-size:0.9rem; user-select:none; }
+.ayuda-pestana > summary::-webkit-details-marker { display:none; }
+.ayuda-pestana > summary::after { content:'\25BE'; font-size:0.8rem; transition:transform 0.15s; }
+.ayuda-pestana[open] > summary::after { transform:rotate(180deg); }
+.ayuda-contenido { margin-top:10px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:14px 18px; font-size:0.9rem; line-height:1.55; color:#334155; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+.ayuda-contenido ul { margin:0; padding-left:20px; }
+.ayuda-contenido li { margin:6px 0; }
+.ayuda-aviso { margin:10px 0 0; padding-top:10px; border-top:1px solid #e2e8f0; font-size:0.8rem; color:#64748b; }
+</style>
+<details class="ayuda-pestana" id="ayudaPestana" data-pestana="6">
+  <summary>💡 ¿Cómo usar esta pestaña?</summary>
+  <div class="ayuda-contenido">
+    <ul>
+      <li>Toca de 1 a 5 números del 1 al 36, o toca <b>Al azar</b> para que el sitio elija por ti. Con <b>Borrar</b> empiezas de nuevo.</li>
+      <li>En <b>Comprobar contra</b> elige cuántos sorteos pasados usar (100, 300, 500, 1000 o todo el historial) y toca <b>Comprobar mis números</b>.</li>
+      <li>Verás cuántas veces salieron tus números juntos, cuántos aciertos habrías tenido en cada sorteo y cómo le fue a cada número por separado.</li>
+      <li>Donde hay montos de premios publicados, también ves cuánto habría ganado la combinación (cálculo hipotético con una sola combinación, sin el costo del boleto).</li>
+      <li>Son datos históricos, no una predicción: cada sorteo es independiente y todas las combinaciones tienen la misma probabilidad.</li>
+    </ul>
+  </div>
+</details>
+<script>(function(){var d=document.getElementById('ayudaPestana');if(!d)return;try{var k='ayudaVista_'+d.getAttribute('data-pestana');if(false&&!localStorage.getItem(k)){d.open=true;localStorage.setItem(k,'1');}}catch(e){}})();</script>
+<div style="margin:0 0 12px;"><h1 style="font-size:1.3rem;margin:0 0 4px;color:#1e293b;">Comprueba tu combinación de Fantasy 5 Florida</h1><p style="margin:0;color:#475569;font-size:0.93rem;line-height:1.5;">Elige tus números y mira cuántas veces habría salido tu combinación de Fantasy 5 Florida y cuántos aciertos habría tenido en los últimos sorteos. Datos históricos, no una predicción.</p></div>
+<style>
 .cmp-sub{font-size:0.85rem;color:#64748b;margin:0 0 12px;}
 .cmp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;max-width:640px;margin:0 0 14px;}
 .cmp-bola{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1/1;max-width:52px;border-radius:50%;border:1px solid #e2e8f0;background:#f8fafc;color:#1e293b;font-weight:700;font-size:0.95rem;cursor:pointer;padding:0;}

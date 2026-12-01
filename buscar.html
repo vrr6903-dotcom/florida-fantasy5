@@ -90,15 +90,16 @@
   <summary>💡 ¿Cómo usar esta pestaña?</summary>
   <div class="ayuda-contenido">
     <ul>
-      <li>Escribe de 1 a 5 números del 1 al 36, separados por un espacio o una coma, y toca <b>Buscar</b>.</li>
+      <li>Toca de 1 a 5 números del 1 al 36 y pulsa <b>Buscar en todo el historial</b>. Vuelve a tocar un número para quitarlo; con <b>Limpiar</b> empiezas de nuevo.</li>
       <li>Verás los concursos en los que salieron juntos, del más reciente al más antiguo (hasta 500), con tus números marcados en verde.</li>
       <li>También aparece una gráfica con cuántas veces salieron juntos en cada año.</li>
-      <li>Los botones <b>Buscar</b> de las otras pestañas te traen aquí con los números ya escritos.</li>
-      <li>Debajo del buscador puedes descargar el historial completo.</li>
+      <li>Los botones <b>Buscar</b> de las otras pestañas te traen aquí con los números ya elegidos.</li>
+      <li>Debajo de los números puedes descargar el historial completo en Excel.</li>
     </ul>
   </div>
 </details>
 <script>(function(){var d=document.getElementById('ayudaPestana');if(!d)return;try{var k='ayudaVista_'+d.getAttribute('data-pestana');if(false&&!localStorage.getItem(k)){d.open=true;localStorage.setItem(k,'1');}}catch(e){}})();</script>
+<div style="margin:0 0 12px;"><h1 style="font-size:1.3rem;margin:0 0 4px;color:#1e293b;">Busca tus números en el historial de Fantasy 5 Florida</h1><p style="margin:0;color:#475569;font-size:0.93rem;line-height:1.5;">Mira en cuántos sorteos y en qué posiciones han salido tus números, pares o tríos de Fantasy 5 Florida, en todo el historial. Es información histórica, no una predicción.</p></div>
 <style>
 .cmp-sub{font-size:0.85rem;color:#64748b;margin:0 0 12px;}
 .cmp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;max-width:640px;margin:0 0 14px;}
@@ -108,11 +109,10 @@
 .cmp-bola:disabled{opacity:0.35;cursor:not-allowed;}
 </style>
 <div class="buscar-historial-caja">
-  <p class="cmp-sub">¿En qué sorteos y posiciones han salido estos números? Toca de 1 a 5 números (o escríbelos abajo) y busca en todo el historial.</p>
+  <p class="cmp-sub">¿En qué sorteos y posiciones han salido estos números? Toca de 1 a 5 números y busca en todo el historial.</p>
   <div class="cmp-grid" id="buscarGrid"></div>
   <div class="buscar-historial-controles">
-    <label for="inputBuscarNumeros">Escribe tus números para ver dónde han salido:</label>
-    <input type="text" id="inputBuscarNumeros" placeholder="Ej: 01, 05, 07, 15, 20" style="min-width:260px;">
+    <input type="text" id="inputBuscarNumeros" placeholder="Ej: 01, 05, 07, 15, 20" style="min-width:260px;" hidden>
     <button type="button" class="btn-buscar-historial" onclick="POS_BUSCAR=null;buscarEnHistorial()">🔵 Buscar en todo el historial</button>
     <button type="button" class="btn-limpiar-historial" onclick="limpiarBusquedaHistorial()">🗑️ Limpiar</button>
   </div>
