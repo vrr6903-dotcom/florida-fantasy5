@@ -10627,5 +10627,6 @@
   {"concurso":12565,"fecha":"03/12/2026","sorteo":"Midday","numeros":[6,22,23,24,36]},
   {"concurso":12566,"fecha":"03/12/2026","sorteo":"Evening","numeros":[8,17,19,28,30]},
   {"concurso":12567,"fecha":"04/12/2026","sorteo":"Midday","numeros":[13,22,24,25,28]},
-  {"concurso":12568,"fecha":"04/12/2026","sorteo":"Evening","numeros":[1,4,15,20,26]}
+  {"concurso":12568,"fecha":"04/12/2026","sorteo":"Evening","numeros":[1,4,15,20,26]},
+  {"concurso":12569,"fecha":"05/12/2026","sorteo":"Midday","numeros":[5,14,16,23,30]}
 ]
