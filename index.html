@@ -74,6 +74,13 @@
         </div>
       </div>
     </div>
+<style>.sorteo-proximo-fila{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;min-height:72px;padding:12px 20px;margin-bottom:16px;border:1.5px dashed #94a3b8;border-radius:12px;background:#f8fafc;}.sorteo-proximo-fila .sorteo-info{display:flex;align-items:center;gap:8px;}.sorteo-proximo-fila .prox-centro{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;flex:1 1 220px;}.sorteo-proximo-fila .prox-reloj{font-weight:800;font-size:1.15rem;color:#1e3a8a;font-variant-numeric:tabular-nums;min-width:15ch;display:inline-block;}.sorteo-proximo-fila .prox-det{font-size:0.8rem;font-weight:600;color:#64748b;}</style>
+<div class="sorteo-proximo-fila" id="ccProxFila" data-ms="1797048900000">
+  <div class="sorteo-info"><span class="badge-tipo badge-clasico">Próximo</span></div>
+  <div class="prox-centro"><span class="prox-reloj" id="ccProxT">Faltan --:--:--</span><span class="prox-det">Evening · 11/12/2026 · 23:15 h</span></div>
+  <a class="btn-premios" href="proximo-sorteo.html" style="display:inline-block;padding:6px 14px;background:#ede9fe;color:#7c3aed;font-weight:600;font-size:0.85rem;border-radius:999px;text-decoration:none;">Ver &gt;</a>
+</div>
+<script>(function(){var f=document.getElementById('ccProxFila'),t=document.getElementById('ccProxT');if(!f||!t)return;if(/[?&]c=\d/.test(location.search)){f.style.display='none';return;}var m=parseInt(f.dataset.ms,10);function z(n){return n<10?'0'+n:n;}function tic(){var d=m-Date.now();if(d>0){var s=Math.floor(d/1000),h=Math.floor(s/3600),mi=Math.floor(s%3600/60);t.textContent='Faltan '+z(h)+':'+z(mi)+':'+z(s%60);return;}t.textContent='Sorteando… el resultado aparece en unos minutos';t.style.fontSize='0.9rem';t.style.minWidth='0';if(Date.now()-m<2400000){clearInterval(i);setTimeout(function(){location.reload();},90000);}}var i=setInterval(tic,1000);tic();})();</script>
   </div>
 </div>
 <script>
