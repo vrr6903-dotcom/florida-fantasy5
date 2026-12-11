@@ -58,9 +58,8 @@
   <a class="tab-btn-estadisticas activo" href="trios.html">🧩 Tríos</a>
   <a class="tab-btn-estadisticas" href="buscar.html">🔍 Busca tus números</a>
   <a class="tab-btn-estadisticas" href="analiza-tu-numero.html">🔢 Analiza tu número</a>
-  <a class="tab-btn-estadisticas" href="generador.html">🎲 Genera tus combinaciones</a>
-  <a class="tab-btn-estadisticas" href="seguimiento.html">⭐ Seguimiento</a>
   <a class="tab-btn-estadisticas" href="comprueba.html">🎯 Comprueba tu combinación</a>
+  <a class="tab-btn-estadisticas" href="descargas.html">📥 Descargas</a>
 </div>
 <style>
 .ayuda-pestana { margin:0 0 16px; }
@@ -80,7 +79,7 @@
       <li>Una <b>tercia</b> son 3 números que salieron juntos en un mismo sorteo. El <b>atraso</b> es cuántos concursos lleva esa tercia sin volver a salir junta; <b>Total</b>, cuántas veces ha salido.</li>
       <li>Los encabezados <b>N1, N2, N3 y P1, P2, P3</b> son menús: tócalos para filtrar por número o por posición. Con <b>Todos</b> la tercia se cuenta en cualquier posición.</li>
       <li>En los encabezados <b>Total</b> y <b>Atraso</b> puedes escribir un valor mínimo: la tabla se ajusta sola. Se muestran como máximo 500 filas.</li>
-      <li><b>⭐ Guardar</b> agrega la tercia a tu pestaña Seguimiento y <b>🔍 Buscar</b> te muestra cuándo ha salido antes.</li>
+      <li><b>🔍 Buscar</b> te muestra cuándo ha salido antes una tercia.</li>
     </ul>
     <p class="ayuda-aviso">Son datos históricos. Cada sorteo es independiente: que algo lleve muchos concursos sin salir no significa que vaya a salir pronto.</p>
   </div>
@@ -180,6 +179,7 @@ function buscarSeleccionHistorial(numerosCsv, posCsv){
   window.location.href = 'buscar.html';
 }
 var SEGUIMIENTO_MAX = 15;
+var SEG_ON = false;
 var TSEG = (document.documentElement.lang === 'en')
   ? { guardar:'⭐ Save', tip:'Save to My tracking', guardado:'✓ Saved', yaEsta:'Already in your tracking', lleno:'You can track up to ' + SEGUIMIENTO_MAX + '. Delete one in the Tracking tab first.', error:'Could not save. Please try again.' }
   : { guardar:'⭐ Guardar', tip:'Guardar en Mi seguimiento', guardado:'✓ Guardado', yaEsta:'Ya está en tu seguimiento', lleno:'Puedes seguir hasta ' + SEGUIMIENTO_MAX + '. Borra una en la pestaña Seguimiento primero.', error:'No se pudo guardar. Intenta de nuevo.' };
@@ -283,7 +283,7 @@ function limpiarFiltrosCruzados(){document.getElementById('tituloPares').innerHT
         + '<td><b>'+n1+'</b></td><td><b>'+n2+'</b></td><td><b>'+n3+'</b></td>'
         + '<td>'+t.posicion1+'</td><td>'+t.posicion2+'</td><td>'+t.posicion3+'</td><td>'+t.total+'</td>'
         + '<td class="distancia-bold">'+t.distancia+'</td><td>'+t.fecha+'</td><td>'+t.concurso+'</td>'
-        + '<td style="white-space:nowrap"><button class="btn-grafica btn-seguir" title="'+TSEG.tip+'" onclick="seguirCombinacion(\'tercia\',\''+n1+','+n2+','+n3+'\', this)">'+TSEG.guardar+'</button> <button class="btn-grafica" title="Buscar la tercia \' + n1 + \', \' + n2 + \' y \' + n3 + \' en todo el historial" onclick="buscarSeleccionHistorial(\''+n1+','+n2+','+n3+'\',\''+t.posicion1+','+t.posicion2+','+t.posicion3+'\')">🔍 Buscar</button></td>'
+        + '<td style="white-space:nowrap">'+(SEG_ON?'<button class="btn-grafica btn-seguir" title="'+TSEG.tip+'" onclick="seguirCombinacion(\'tercia\',\''+n1+','+n2+','+n3+'\', this)">'+TSEG.guardar+'</button> ':'')+'<button class="btn-grafica" title="Buscar la tercia \' + n1 + \', \' + n2 + \' y \' + n3 + \' en todo el historial" onclick="buscarSeleccionHistorial(\''+n1+','+n2+','+n3+'\',\''+t.posicion1+','+t.posicion2+','+t.posicion3+'\')">🔍 Buscar</button></td>'
         + '</tr>';
     });
     tbody.innerHTML = html;
@@ -323,7 +323,7 @@ function limpiarFiltrosCruzados(){document.getElementById('tituloPares').innerHT
       datos = cache;
     } else {
       try {
-        datos = await fetch('tercias.json').then(r => r.json());
+        datos = await fetch('tercias.json', { cache: 'no-cache' }).then(r => r.json());
         if (versionActual !== null) { guardarDB('terciasData', datos); guardarDB('terciasVer', versionActual); }
       } catch (e) {
         console.error('No se pudieron cargar las tercias', e);

@@ -58,9 +58,8 @@
   <a class="tab-btn-estadisticas" href="trios.html">🧩 Tríos</a>
   <a class="tab-btn-estadisticas" href="buscar.html">🔍 Busca tus números</a>
   <a class="tab-btn-estadisticas" href="analiza-tu-numero.html">🔢 Analiza tu número</a>
-  <a class="tab-btn-estadisticas" href="generador.html">🎲 Genera tus combinaciones</a>
-  <a class="tab-btn-estadisticas" href="seguimiento.html">⭐ Seguimiento</a>
   <a class="tab-btn-estadisticas activo" href="comprueba.html">🎯 Comprueba tu combinación</a>
+  <a class="tab-btn-estadisticas" href="descargas.html">📥 Descargas</a>
 </div>
 <style>
 .ayuda-pestana { margin:0 0 16px; }
@@ -154,7 +153,7 @@ var historialCacheJSON = null;
 async function cargarHistorialJSON() {
   if (historialCacheJSON) return historialCacheJSON;
   try {
-    const resp = await fetch('historial.json');
+    const resp = await fetch('historial.json', { cache: 'no-cache' });
     historialCacheJSON = await resp.json();
   } catch (e) {
     historialCacheJSON = [];

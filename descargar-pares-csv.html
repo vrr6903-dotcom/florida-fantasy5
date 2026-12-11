@@ -18,6 +18,8 @@
   "description": "Descarga gratis la tabla de pares de Fantasy 5 Florida en Excel, Google Sheets o CSV: veces que ha salido cada combinación, atraso y última fecha. Datos históricos.",
   "url": "https://fantasy5florida.online/descargar-pares-csv.html",
   "isAccessibleForFree": true,
+  "dateModified": "2026-12-10",
+  "temporalCoverage": "2001-07-16/2026-12-10",
   "inLanguage": "es",
   "distribution": [{ "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://fantasy5florida.online/pares.csv" }]
 }
@@ -31,6 +33,7 @@
 .pg-csv p, .pg-csv li { color:#334155; line-height:1.6; font-size:0.98rem; }
 .pg-csv .btn-csv { display:inline-block; background:#2563eb; color:#fff; font-weight:700; text-decoration:none; padding:13px 22px; border-radius:8px; margin:8px 0; }
 .pg-csv .btn-csv:hover { background:#1d4ed8; }
+.pg-csv .frescura { margin:6px 0 0; font-size:0.92rem; font-weight:600; color:#166534; }
 .pg-csv .dato { color:#64748b; font-size:0.88rem; }
 .pg-csv .scroll { overflow-x:auto; }
 .pg-csv table { border-collapse:collapse; width:100%; font-size:0.9rem; }
@@ -68,8 +71,9 @@
 <div class="caja">
   <h1>Fantasy 5 Florida: descarga gratis la tabla de pares en Excel, Google Sheets o CSV</h1>
   <p>Aquí puedes bajar la <b>tabla de pares de Fantasy 5 Florida</b> (combinaciones de dos números) en un solo archivo <b>Excel, Google Sheets o CSV</b>, gratis y sin registrarte. Contiene <b>630 pares</b>, con cuántas veces ha salido cada uno, su atraso y la última vez que salió, además del detalle por posición (5304 filas en total). Se actualiza cada vez que se publica un sorteo nuevo.</p>
-  <p><a class="btn-csv" href="pares.csv" download>⬇️ Descargar pares (CSV)</a><br>
+  <p><a class="btn-csv" href="pares.csv" download onclick="try{if(window.gtag){gtag('event','descarga_csv',{archivo:'pares.csv'});}if(window.clarity){clarity('event','descarga_csv');clarity('set','descarga','pares.csv');}}catch(e){}">⬇️ Descargar pares (CSV)</a><br>
   <span class="dato">pares.csv · ~172 KB · 5304 filas</span></p>
+  <p class="frescura">✅ Actualizado hasta el sorteo del 10 de diciembre de 2026 · 10,640 sorteos desde 2001.</p>
 </div>
 <div class="caja">
   <h2>Cómo es el archivo</h2>

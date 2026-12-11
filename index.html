@@ -32,6 +32,7 @@
   <section>
 <div class="ultimos-resultados-box">
 <style>@media (min-width:640px){ .ultimos-resultados-box .sorteo-info { min-width:200px; } }</style>
+<style>.ultimos-resultados-box .sorteo-ultimo{border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,0.18);}</style>
   <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
     <button class="btn-toggle-resultados" onclick="toggleUltimosResultados()" id="btnToggleResultados">
       👁️ Ocultar resultados
@@ -58,7 +59,7 @@
         <span style="font-size:0.8rem; font-weight:600; color:#64748b;">09/12/2026</span>
       </div>
     </div>
-    <div class="sorteo-card-compact">
+    <div class="sorteo-card-compact sorteo-ultimo">
       <div class="sorteo-info">
         <a href="fantasy-5-florida-midday.html" title="Resultados de Fantasy 5 Florida midday" style="text-decoration:none;">        <span class="badge-tipo badge-clasico">Midday</span></a>
 
@@ -156,9 +157,8 @@ function toggleUltimosResultados() {
   <a class="tab-btn-estadisticas" href="trios.html">🧩 Tríos</a>
   <a class="tab-btn-estadisticas" href="buscar.html">🔍 Busca tus números</a>
   <a class="tab-btn-estadisticas" href="analiza-tu-numero.html">🔢 Analiza tu número</a>
-  <a class="tab-btn-estadisticas" href="generador.html">🎲 Genera tus combinaciones</a>
-  <a class="tab-btn-estadisticas" href="seguimiento.html">⭐ Seguimiento</a>
   <a class="tab-btn-estadisticas" href="comprueba.html">🎯 Comprueba tu combinación</a>
+  <a class="tab-btn-estadisticas" href="descargas.html">📥 Descargas</a>
 </div>
 <style>
 .ayuda-pestana { margin:0 0 16px; }
@@ -180,7 +180,7 @@ function toggleUltimosResultados() {
       <li>En la tabla de pares, los encabezados <b>N1, N2, P1 y P2</b> son menús: tócalos para filtrar por número o por posición. P1 y P2 son las posiciones en que salió cada número; con <b>Todos</b> el par se cuenta en cualquier posición.</li>
       <li>En los encabezados <b>Total</b> y <b>Atraso</b> puedes escribir un valor mínimo: la tabla se ajusta sola. Se muestran como máximo 500 filas.</li>
       <li>Toca una fila de Pares para ver ese par en todas sus posiciones.</li>
-      <li>En cada fila, <b>⭐ Guardar</b> la agrega a tu pestaña Seguimiento y <b>🔍 Buscar</b> te muestra cuándo ha salido antes.</li>
+      <li>En cada fila, <b>🔍 Buscar</b> te muestra cuándo ha salido antes.</li>
     </ul>
     <p class="ayuda-aviso">Son datos históricos. Cada sorteo es independiente: que algo lleve muchos concursos sin salir no significa que vaya a salir pronto.</p>
   </div>
@@ -195,7 +195,9 @@ function toggleUltimosResultados() {
         <table class="table-stats" id="tablaUnos">
           <thead><tr><th class="th-filtro"><div class="sel-enc"><select id="selUnosN1" data-etq="N1" title="N1"></select></div></th><th>Total</th><th>Última fecha</th><th>Num. Secuencial</th><th>Atraso</th><th>Acciones</th></tr></thead>
           <tbody id="tbodyUnos"></tbody>
-        </table></div></div>
+        </table></div>
+      <p class="descarga-csv" style="margin:10px 4px 0;font-size:0.9rem;"><span>📥 ¿Prefieres verlo en Excel? <a href="descargar-unos-csv.html"><b>Descarga esta tabla en Excel, Google Sheets o CSV</b></a>. Datos históricos.</span></p>
+      </div>
     <div class="stats-card">
       <div class="stats-title" id="tituloPares"><span>🔗 Combinaciones de dos números: Frecuencia > 35</span></div>
       <div class="tabla-acciones"><button type="button" class="chip-filtro-num" id="chipNumeroPares" onclick="quitarFiltroNumero()" hidden></button><button type="button" class="btn-reset-filtro js-reset-filtros" onclick="limpiarFiltrosCruzados()">Restablecer filtros</button></div>
@@ -205,6 +207,7 @@ function toggleUltimosResultados() {
           <thead><tr><th class="th-min"><div class="min-enc"><span>N1</span><select class="sel-min" id="selParesN1" data-etq="N1" title="N1" aria-label="N1"></select></div></th><th class="th-min"><div class="min-enc"><span>N2</span><select class="sel-min" id="selParesN2" data-etq="N2" title="N2" aria-label="N2"></select></div></th><th class="th-min"><div class="min-enc"><span>P1</span><select class="sel-min" id="selParesP1" data-etq="P1" title="P1" aria-label="P1"></select></div></th><th class="th-min"><div class="min-enc"><span>P2</span><select class="sel-min" id="selParesP2" data-etq="P2" title="P2" aria-label="P2"></select></div></th><th class="th-min"><div class="min-enc"><span>Total</span><input type="number" min="0" id="minTotalesPares" value="35" title="Mín. Totales" aria-label="Mín. Totales"></div></th><th class="th-min"><div class="min-enc"><span>Atraso</span><input type="number" min="0" id="minDistanciaPares" value="0" title="Mín. Atraso" aria-label="Mín. Atraso"></div></th><th>Fecha</th><th>Num. Secuencial</th><th>Acciones</th></tr></thead>
           <tbody id="tbodyPares"></tbody>
         </table></div>
+      <p class="descarga-csv" style="margin:10px 4px 0;font-size:0.9rem;"><span>📥 ¿Prefieres verlo en Excel? <a href="descargar-pares-csv.html"><b>Descarga esta tabla en Excel, Google Sheets o CSV</b></a>. Datos históricos.</span></p>
       </div>
 <script>(function(){var t=document.getElementById('tablaPares');if(!t||!t.tBodies[0])return;var c=t.closest('.table-scroll-container');if(!c)return;var N=8;function aj(){var r=t.tBodies[0].rows;if(!r.length)return;var h=t.tHead?t.tHead.offsetHeight:0,k=Math.min(N,r.length);for(var i=0;i<k;i++)h+=r[i].offsetHeight;h+=(c.offsetHeight-c.clientHeight)+2;c.style.setProperty('max-height',h+'px','important');}new MutationObserver(aj).observe(t.tBodies[0],{childList:true});window.addEventListener('resize',aj);aj();})();</script>
 </div>
@@ -335,6 +338,7 @@ function buscarSeleccionHistorial(numerosCsv, posCsv){
   window.location.href = 'buscar.html';
 }
 var SEGUIMIENTO_MAX = 15;
+var SEG_ON = false;
 var TSEG = (document.documentElement.lang === 'en')
   ? { guardar:'⭐ Save', tip:'Save to My tracking', guardado:'✓ Saved', yaEsta:'Already in your tracking', lleno:'You can track up to ' + SEGUIMIENTO_MAX + '. Delete one in the Tracking tab first.', error:'Could not save. Please try again.' }
   : { guardar:'⭐ Guardar', tip:'Guardar en Mi seguimiento', guardado:'✓ Guardado', yaEsta:'Ya está en tu seguimiento', lleno:'Puedes seguir hasta ' + SEGUIMIENTO_MAX + '. Borra una en la pestaña Seguimiento primero.', error:'No se pudo guardar. Intenta de nuevo.' };
@@ -459,7 +463,7 @@ function limpiarFiltrosCruzados(){document.getElementById('tituloPares').innerHT
         + '<td><b>'+p1+'</b></td><td><b>'+p2+'</b></td>'
         + '<td>'+p.posicion1+'</td><td>'+p.posicion2+'</td><td>'+p.total+'</td>'
         + '<td class="distancia-bold">'+p.distancia+'</td><td>'+p.fecha+'</td><td>'+p.concurso+'</td>'
-        + '<td style="white-space:nowrap"><button class="btn-grafica btn-seguir" title="'+TSEG.tip+'" onclick="event.stopPropagation(); seguirCombinacion(\'par\',\''+p1+','+p2+'\', this)">'+TSEG.guardar+'</button> <button class="btn-grafica" title="Buscar el par \' + p1 + \' y \' + p2 + \' en todo el historial" onclick="event.stopPropagation(); buscarSeleccionHistorial(\''+p1+','+p2+'\',\''+p.posicion1+','+p.posicion2+'\')">🔍 Buscar</button></td>'
+        + '<td style="white-space:nowrap">'+(SEG_ON?'<button class="btn-grafica btn-seguir" title="'+TSEG.tip+'" onclick="event.stopPropagation(); seguirCombinacion(\'par\',\''+p1+','+p2+'\', this)">'+TSEG.guardar+'</button> ':'')+'<button class="btn-grafica" title="Buscar el par \' + p1 + \' y \' + p2 + \' en todo el historial" onclick="event.stopPropagation(); buscarSeleccionHistorial(\''+p1+','+p2+'\',\''+p.posicion1+','+p.posicion2+'\')">🔍 Buscar</button></td>'
         + '</tr>';
     });
     tbody.innerHTML = html;
@@ -477,7 +481,7 @@ function limpiarFiltrosCruzados(){document.getElementById('tituloPares').innerHT
         + '<td><b>'+n1+'</b></td><td><b>'+n2+'</b></td><td><b>'+n3+'</b></td>'
         + '<td>'+t.posicion1+'</td><td>'+t.posicion2+'</td><td>'+t.posicion3+'</td><td>'+t.total+'</td>'
         + '<td class="distancia-bold">'+t.distancia+'</td><td>'+t.fecha+'</td><td>'+t.concurso+'</td>'
-        + '<td style="white-space:nowrap"><button class="btn-grafica btn-seguir" title="'+TSEG.tip+'" onclick="event.stopPropagation(); seguirCombinacion(\'tercia\',\''+n1+','+n2+','+n3+'\', this)">'+TSEG.guardar+'</button> <button class="btn-grafica" title="Buscar la tercia \' + n1 + \', \' + n2 + \' y \' + n3 + \' en todo el historial" onclick="event.stopPropagation(); buscarSeleccionHistorial(\''+n1+','+n2+','+n3+'\',\''+t.posicion1+','+t.posicion2+','+t.posicion3+'\')">🔍 Buscar</button></td>'
+        + '<td style="white-space:nowrap">'+(SEG_ON?'<button class="btn-grafica btn-seguir" title="'+TSEG.tip+'" onclick="event.stopPropagation(); seguirCombinacion(\'tercia\',\''+n1+','+n2+','+n3+'\', this)">'+TSEG.guardar+'</button> ':'')+'<button class="btn-grafica" title="Buscar la tercia \' + n1 + \', \' + n2 + \' y \' + n3 + \' en todo el historial" onclick="event.stopPropagation(); buscarSeleccionHistorial(\''+n1+','+n2+','+n3+'\',\''+t.posicion1+','+t.posicion2+','+t.posicion3+'\')">🔍 Buscar</button></td>'
         + '</tr>';
     });
     tbody.innerHTML = html;
@@ -596,7 +600,7 @@ function limpiarFiltrosCruzados(){document.getElementById('tituloPares').innerHT
       return;
     }
     try {
-      const datos = await fetch('pares_detalle.json').then(r => r.json());
+      const datos = await fetch('pares_detalle.json', { cache: 'no-cache' }).then(r => r.json());
       paresDetalle = datos;
       paresDetalleCargado = true;
       guardarDB('paresDet', datos);
@@ -657,8 +661,8 @@ function limpiarFiltrosCruzados(){document.getElementById('tituloPares').innerHT
 
     try {
       const [datosUnos, datosPares] = await Promise.all([
-        fetch('unos.json').then(r => r.json()),
-        fetch('pares.json').then(r => r.json())
+        fetch('unos.json', { cache: 'no-cache' }).then(r => r.json()),
+        fetch('pares.json', { cache: 'no-cache' }).then(r => r.json())
       ]);
       atrasoMapGlobal = construirAtrasoMap(datosUnos);
       pintarUnos(datosUnos);
@@ -699,7 +703,7 @@ function limpiarFiltrosCruzados(){document.getElementById('tituloPares').innerHT
     }
 
     try {
-      const datosTercias = await fetch('tercias.json').then(r => r.json());
+      const datosTercias = await fetch('tercias.json', { cache: 'no-cache' }).then(r => r.json());
       pintarTercias(datosTercias, atrasoMapGlobal);
       guardarDB('tercias', datosTercias);
       terciasCargadas = true;
