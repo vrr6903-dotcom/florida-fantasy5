@@ -78,7 +78,6 @@
 <div class="sorteo-proximo-fila" id="ccProxFila" data-ms="1797048900000">
   <div class="sorteo-info"><span class="badge-tipo badge-clasico">Próximo</span></div>
   <div class="prox-centro"><span class="prox-reloj" id="ccProxT">Faltan --:--:--</span><span class="prox-det">Evening · 11/12/2026 · 23:15 h</span></div>
-  <a class="btn-premios" href="proximo-sorteo.html" style="display:inline-block;padding:6px 14px;background:#ede9fe;color:#7c3aed;font-weight:600;font-size:0.85rem;border-radius:999px;text-decoration:none;">Ver &gt;</a>
 </div>
 <script>(function(){var f=document.getElementById('ccProxFila'),t=document.getElementById('ccProxT');if(!f||!t)return;if(/[?&]c=\d/.test(location.search)){f.style.display='none';return;}var m=parseInt(f.dataset.ms,10);function z(n){return n<10?'0'+n:n;}function tic(){var d=m-Date.now();if(d>0){var s=Math.floor(d/1000),h=Math.floor(s/3600),mi=Math.floor(s%3600/60);t.textContent='Faltan '+z(h)+':'+z(mi)+':'+z(s%60);return;}t.textContent='Sorteando… el resultado aparece en unos minutos';t.style.fontSize='0.9rem';t.style.minWidth='0';if(Date.now()-m<2400000){clearInterval(i);setTimeout(function(){location.reload();},90000);}}var i=setInterval(tic,1000);tic();})();</script>
   </div>
@@ -727,7 +726,6 @@ function limpiarFiltrosCruzados(){document.getElementById('tituloPares').innerHT
   <a href='estadisticas-fantasy-5-florida.html' style='color:#2563eb; font-weight:600; text-decoration:none;'>📊 Estadísticas del Fantasy 5 Florida</a>
   <a href='como-ganar-fantasy-5-florida.html' style='color:#2563eb; font-weight:600; text-decoration:none;'>🏆 Cómo ganar el Fantasy 5 Florida: probabilidades</a>
   <a href='resultados-de-ayer.html' style='color:#2563eb; font-weight:600; text-decoration:none;'>🗓️ Resultados de ayer</a>
-  <a href='proximo-sorteo.html' style='color:#2563eb; font-weight:600; text-decoration:none;'>⏰ Próximo sorteo</a>
   <a href='numeros-atrasados.html' style='color:#2563eb; font-weight:600; text-decoration:none;'>⏳ Números, pares y tríos atrasados</a>
   <a href='concursos.html' style='color:#2563eb; font-weight:600; text-decoration:none;'>📋 Ver todos los concursos</a>
   <a href='descargar-historial-csv.html' style='color:#2563eb; font-weight:600; text-decoration:none;'>⬇️ Descargar histórico en CSV</a>
