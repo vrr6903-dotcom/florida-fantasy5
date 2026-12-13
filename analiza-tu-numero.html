@@ -59,7 +59,7 @@
   <a class="tab-btn-estadisticas" href="buscar.html">🔍 Busca tus números</a>
   <a class="tab-btn-estadisticas activo" href="analiza-tu-numero.html">🔢 Analiza tu número</a>
   <a class="tab-btn-estadisticas" href="comprueba.html">🎯 Comprueba tu combinación</a>
-  <a class="tab-btn-estadisticas" href="descargas.html">📥 Descargas</a>
+  <a class="tab-btn-estadisticas" href="descargas.html">📥 Descargas Excel</a>
 </div>
 <style>
 .ayuda-pestana { margin:0 0 16px; }
@@ -139,7 +139,7 @@
 @media(max-width:480px){#analiza .nn-tabla{font-size:0.8rem;}#analiza .nn-tabla th,#analiza .nn-tabla td{padding:7px 3px;}#analiza .nn-tabla th{white-space:normal;line-height:1.2;}#analiza .nn-bola{width:26px;height:26px;margin:0 1px;font-size:0.75rem;}#analiza .nn-n{min-width:19px;font-size:0.78rem;padding:2px 1px;}}
 </style>
   <h1 class="an-h1">Analiza tu número de Fantasy 5 Florida</h1>
-  <p class="an-intro">Toca de 1 a 5 números (del 01 al 36) para ver cuántas veces han salido, cuánto llevan sin salir y con qué otros números han salido, con los 10,644 sorteos del historial de Fantasy 5 Florida. Con un solo número ves lo mismo que en su página; con varios, los sorteos en que salieron juntos.</p>
+  <p class="an-intro">Toca de 1 a 5 números (del 01 al 36) para ver cuántas veces han salido, cuánto llevan sin salir y con qué otros números han salido, con los 10,645 sorteos del historial de Fantasy 5 Florida. Con un solo número ves lo mismo que en su página; con varios, los sorteos en que salieron juntos.</p>
   <div class="an-grid" id="anGrid" role="group" aria-label="Números del 1 al 36">
     <a class="an-n" href="numero-1.html" role="button" aria-pressed="false" data-n="1">01</a>
     <a class="an-n" href="numero-2.html" role="button" aria-pressed="false" data-n="2">02</a>
@@ -202,7 +202,7 @@ var CFG = {
   total: 36, porSorteo: 5,
   nombre: "Fantasy 5 Florida",
   loc: "es-MX", en: false,
-  datos: "analiza-datos.json?v=12583",
+  datos: "analiza-datos.json?v=12584",
   concUrl: "concurso-{0}.html",
   numUrl: "numero-{0}.html",
   ultimas: 10, topPares: 5, tanda: 20,
@@ -305,8 +305,9 @@ var CFG = {
     var y = parseInt(String(f).substring(String(f).lastIndexOf('/') + 1), 10);
     return isNaN(y) ? 0 : y;
   }
+  function FF(f){ return f; }
   function fechaPalabras(f) {
-    if (CFG.en) return f;
+    if (CFG.en) return FF(f);
     var p = String(f).split('/');
     if (p.length !== 3) return f;
     var d = new Date(+p[2], +p[1] - 1, +p[0]);
@@ -491,7 +492,7 @@ var CFG = {
     for (var i = 0; i < Math.min(CFG.topPares, L.length); i++) {
       var p = L[i];
       f += '<tr><td><span class="nn-bola">' + num + '</span>' + bola(p.num) + '</td><td>' + fmt(p.total) + '</td><td><b>' + p.dist +
-        '</b></td><td>' + celdaConc(p.conc) + '<br><small>' + esc(p.fecha) + '</small></td></tr>';
+        '</b></td><td>' + celdaConc(p.conc) + '<br><small>' + esc(FF(p.fecha)) + '</small></td></tr>';
     }
     return '<h2>' + esc(titulo) + '</h2><p class="nn-texto">' + esc(texto) + '</p>' + tabla([T.thPar, T.thJuntos, T.thAtraso, T.thUltConc], f);
   }
@@ -541,7 +542,7 @@ var CFG = {
       var p = ac[a];
       fa += '<tr><td>' + bola(p.num) + '</td><td>' + fmt(p.total) + '</td><td>' + pct1(100 * p.total / total5) + '</td>' +
         (t === k ? '<td>' + pct1(100 * (K - k) / (N - k)) + '</td>' : '') +
-        '<td>' + celdaConc(p.conc) + '<br><small>' + esc(p.fecha) + '</small></td></tr>';
+        '<td>' + celdaConc(p.conc) + '<br><small>' + esc(FF(p.fecha)) + '</small></td></tr>';
     }
     var htmlAcomp = fa ? '<h2>' + esc(T.h2Acomp) + '</h2><p class="nn-texto">' + esc(T.pAcomp) + '</p>' + tabla(cabA, fa) : '';
     var pp = posiciones(r, S);
@@ -645,7 +646,7 @@ var CFG = {
   // ---------------------------------------------------------------- datos
   leerUrl();
   pintar();
-  fetch(CFG.datos).then(function (r) { return r.json(); }).then(function (d) {
+  fetch(CFG.datos, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
     rows = d.filas; pagDesde = d.pag || 0; total = rows.length;
     for (var i = 0; i < rows.length; i++) {
       if (rows[i][0] >= ultimo) ultimo = rows[i][0];

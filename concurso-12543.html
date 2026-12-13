@@ -129,6 +129,7 @@ a.cc-esfera{text-decoration:none;}
 </div>
 <script>
 (function(){
+  function FF(f){ return f; }
   var bloque=document.getElementById('etBloque'); if(!bloque) return;
   var PASO=50, mostrar=PASO, pares=[], listo=false, pidio=false;
   function $(id){return document.getElementById(id);}
@@ -136,20 +137,20 @@ a.cc-esfera{text-decoration:none;}
   function numLink(n){var t=p2(n);return '<a href="numero-'+parseInt(n,10)+'.html">'+t+'</a>';}
   function pintarUnos(d){
     d=d.slice().sort(function(a,b){return b.distancia-a.distancia;});
-    $('etUnos').innerHTML=d.map(function(u){return '<tr><td>'+numLink(u.numero)+'</td><td>'+u.totales+'</td><td class="fe">'+u.fecha+'</td><td>'+u.concurso+'</td><td class="at">'+u.distancia+'</td></tr>';}).join('');
+    $('etUnos').innerHTML=d.map(function(u){return '<tr><td>'+numLink(u.numero)+'</td><td>'+u.totales+'</td><td class="fe">'+FF(u.fecha)+'</td><td>'+u.concurso+'</td><td class="at">'+u.distancia+'</td></tr>';}).join('');
   }
   function pintarPares(){
     var mt=parseInt($('etMinTot').value)||0, ma=parseInt($('etMinAt').value)||0;
     var f=pares.filter(function(p){return p.total>=mt&&p.distancia>=ma;}).sort(function(a,b){return b.distancia-a.distancia;});
     var m=f.slice(0,mostrar);
-    $('etPares').innerHTML=m.map(function(p){return '<tr><td>'+numLink(p.par01)+'</td><td>'+numLink(p.par02)+'</td><td>'+p.concurso+'</td><td class="fe">'+p.fecha+'</td><td>'+p.total+'</td><td class="at">'+p.distancia+'</td></tr>';}).join('');
+    $('etPares').innerHTML=m.map(function(p){return '<tr><td>'+numLink(p.par01)+'</td><td>'+numLink(p.par02)+'</td><td>'+p.concurso+'</td><td class="fe">'+FF(p.fecha)+'</td><td>'+p.total+'</td><td class="at">'+p.distancia+'</td></tr>';}).join('');
     $('etEstado').textContent=f.length?'Mostrando {a} de {b}'.replace('{a}',m.length).replace('{b}',f.length):'Sin resultados. Prueba bajando Mín. Totales o Mín. Atraso.';
     $('etMas').style.display=f.length>m.length?'':'none';
   }
   function cargar(){
     if(pidio) return; pidio=true;
     $('etEstado').textContent='Cargando…';
-    Promise.all([fetch('unos.json').then(function(r){return r.json();}),fetch('pares.json').then(function(r){return r.json();})])
+    Promise.all([fetch('unos.json', { cache: 'no-cache' }).then(function(r){return r.json();}),fetch('pares.json', { cache: 'no-cache' }).then(function(r){return r.json();})])
     .then(function(r){pintarUnos(r[0]);pares=r[1];listo=true;pintarPares();})
     .catch(function(){$('etEstado').textContent='No se pudo cargar la información. Intenta recargar la página.';});
   }
@@ -188,7 +189,7 @@ a.cc-esfera{text-decoration:none;}
 <script>
 (function(){
   function z(n){return (n<10?'0':'')+n;}
-  fetch('ultimos.json').then(function(r){return r.json();}).then(function(d){
+  fetch('ultimos.json', { cache: 'no-cache' }).then(function(r){return r.json();}).then(function(d){
     var s=document.getElementById('hoySorteos'),h='';
     (d.sorteos||[]).forEach(function(x){
       h+='<div class="hoy-s"><span class="t">'+x.t+' · Concurso '+x.c+' · '+x.f+'</span><span class="hoy-e">'+x.n.map(function(n){return '<span>'+z(n)+'</span>';}).join('')+'</span></div>';

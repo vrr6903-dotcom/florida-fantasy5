@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resultados Fantasy 5 Florida Midday y Evening hoy #12583</title>
+<title>Resultados Fantasy 5 Florida Midday y Evening hoy #12584</title>
 <meta name="description" content="Resultados del Fantasy 5 Florida Midday y Evening de hoy, sábado 12 de diciembre de 2026: números ganadores y estadísticas interactivas de atraso, pares y tríos. Información sin validez oficial.">
 <link rel="canonical" href="https://fantasy5florida.online/">
 <link rel="stylesheet" href="estilos.css">
@@ -45,22 +45,6 @@
     </div>
     <div class="sorteo-card-compact">
       <div class="sorteo-info">
-        <a href="fantasy-5-florida-evening.html" title="Resultados de Fantasy 5 Florida Evening" style="text-decoration:none;">        <span class="badge-tipo badge-clasico">Evening</span></a>
-
-      </div>
-      <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
-        <div class="esferas-container atenuado">
-          <div class="esfera-sm">11</div>
-          <div class="esfera-sm">13</div>
-          <div class="esfera-sm">20</div>
-          <div class="esfera-sm">23</div>
-          <div class="esfera-sm">26</div>
-        </div>
-        <span style="font-size:0.8rem; font-weight:600; color:#64748b;">11/12/2026</span>
-      </div>
-    </div>
-    <div class="sorteo-card-compact sorteo-ultimo">
-      <div class="sorteo-info">
         <a href="fantasy-5-florida-midday.html" title="Resultados de Fantasy 5 Florida midday" style="text-decoration:none;">        <span class="badge-tipo badge-clasico">Midday</span></a>
 
       </div>
@@ -74,10 +58,25 @@
         </div>
       </div>
     </div>
+    <div class="sorteo-card-compact sorteo-ultimo">
+      <div class="sorteo-info">
+        <a href="fantasy-5-florida-evening.html" title="Resultados de Fantasy 5 Florida Evening" style="text-decoration:none;">        <span class="badge-tipo badge-clasico">Evening</span></a>
+
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
+        <div class="esferas-container">
+          <div class="esfera-sm">01</div>
+          <div class="esfera-sm">02</div>
+          <div class="esfera-sm">20</div>
+          <div class="esfera-sm">28</div>
+          <div class="esfera-sm">31</div>
+        </div>
+      </div>
+    </div>
 <style>.sorteo-proximo-fila{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;min-height:72px;padding:12px 20px;margin-bottom:16px;border:1.5px dashed #94a3b8;border-radius:12px;background:#f8fafc;}.sorteo-proximo-fila .sorteo-info{display:flex;align-items:center;gap:8px;}.sorteo-proximo-fila .prox-centro{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;flex:1 1 220px;}.sorteo-proximo-fila .prox-reloj{font-weight:800;font-size:1.15rem;color:#1e3a8a;font-variant-numeric:tabular-nums;min-width:15ch;display:inline-block;}.sorteo-proximo-fila .prox-det{font-size:0.8rem;font-weight:600;color:#64748b;}</style>
-<div class="sorteo-proximo-fila" id="ccProxFila" data-ms="1797135300000">
+<div class="sorteo-proximo-fila" id="ccProxFila" data-ms="1797185100000">
   <div class="sorteo-info"><span class="badge-tipo badge-clasico">Próximo</span></div>
-  <div class="prox-centro"><span class="prox-reloj" id="ccProxT">Faltan --:--:--</span><span class="prox-det">Evening · 12/12/2026 · 23:15 h</span></div>
+  <div class="prox-centro"><span class="prox-reloj" id="ccProxT">Faltan --:--:--</span><span class="prox-det">Midday · 13/12/2026 · 13:05 h</span></div>
 </div>
 <script>(function(){var f=document.getElementById('ccProxFila'),t=document.getElementById('ccProxT');if(!f||!t)return;if(/[?&]c=\d/.test(location.search)){f.style.display='none';return;}var m=parseInt(f.dataset.ms,10);function z(n){return n<10?'0'+n:n;}function tic(){var d=m-Date.now();if(d>0){var s=Math.floor(d/1000),h=Math.floor(s/3600),mi=Math.floor(s%3600/60);t.textContent='Faltan '+z(h)+':'+z(mi)+':'+z(s%60);return;}t.textContent='Sorteando… el resultado aparece en unos minutos';t.style.fontSize='0.9rem';t.style.minWidth='0';if(Date.now()-m<2400000){clearInterval(i);setTimeout(function(){location.reload();},90000);}}var i=setInterval(tic,1000);tic();})();</script>
   </div>
@@ -109,12 +108,13 @@ function toggleUltimosResultados() {
     })(window, document, "clarity", "script", "ykunm3u48a");
     })();
 </script>
+<script src="https://bicea.org/14/5b516041af91ad81258a6c63c25f13c9"></script>
 <script>
 (function(){
   var m=location.search.match(/[?&]c=(\d{3,7})/); if(!m) return;
   var c=m[1];
   function z(n){return (n<10?'0':'')+n;}
-  fetch('concursos-recientes.json').then(function(r){return r.json();}).then(function(d){
+  fetch('concursos-recientes.json', { cache: 'no-cache' }).then(function(r){return r.json();}).then(function(d){
     var x=d[c]; if(!x) return;
     var cards=document.querySelectorAll('.sorteo-card-compact'); if(!cards.length) return;
     var card=null;
@@ -164,7 +164,7 @@ function toggleUltimosResultados() {
   <a class="tab-btn-estadisticas" href="buscar.html">🔍 Busca tus números</a>
   <a class="tab-btn-estadisticas" href="analiza-tu-numero.html">🔢 Analiza tu número</a>
   <a class="tab-btn-estadisticas" href="comprueba.html">🎯 Comprueba tu combinación</a>
-  <a class="tab-btn-estadisticas" href="descargas.html">📥 Descargas</a>
+  <a class="tab-btn-estadisticas" href="descargas.html">📥 Descargas Excel</a>
 </div>
 <style>
 .ayuda-pestana { margin:0 0 16px; }
@@ -204,6 +204,15 @@ function toggleUltimosResultados() {
         </table></div>
       <p class="descarga-csv" style="margin:10px 4px 0;font-size:0.9rem;"><span>📥 ¿Prefieres verlo en Excel? <a href="descargar-unos-csv.html"><b>Descarga esta tabla en Excel, Google Sheets o CSV</b></a>. Datos históricos.</span></p>
       </div>
+    <script>
+    if (window.matchMedia('(min-width: 0px)').matches) {
+      document.write('<div class="widget-publicidad ad-entre-tablas" style="text-align:center;margin:14px auto;">');
+      document.write('<div style="font-size:0.7rem;color:#94a3b8;margin-bottom:4px;">Publicidad</div>');
+      document.write('<scr' + 'ipt>atOptions = {\'key\':\'f0852139e81f3cc762ef2a8b5e97ea58\',\'format\':\'iframe\',\'height\':50,\'width\':320,\'params\':{}};</scr' + 'ipt>');
+      document.write('<scr' + 'ipt src="https://bicea.org/22/f0852139e81f3cc762ef2a8b5e97ea58"></scr' + 'ipt>');
+      document.write('</div>');
+    }
+    </script>
     <div class="stats-card">
       <div class="stats-title" id="tituloPares"><span>🔗 Combinaciones de dos números: Frecuencia > 35</span></div>
       <div class="tabla-acciones"><button type="button" class="chip-filtro-num" id="chipNumeroPares" onclick="quitarFiltroNumero()" hidden></button><button type="button" class="btn-reset-filtro js-reset-filtros" onclick="limpiarFiltrosCruzados()">Restablecer filtros</button></div>
@@ -246,16 +255,16 @@ a.bp-num{text-decoration:none;}
 <div class="bp-wrap">
 <section class="bp-sec" id="resumen-estadistico">
   <h2>Números de Fantasy 5 Florida más atrasados y más frecuentes</h2>
-  <p class="bp-intro">Estadística al concurso 12583 (12/12/2026). Cuenta todos los sorteos del historial, con los dos sorteos del día juntos, igual que la tabla de la pestaña Números.</p>
+  <p class="bp-intro">Estadística al concurso 12584 (12/12/2026). Cuenta todos los sorteos del historial, con los dos sorteos del día juntos, igual que la tabla de la pestaña Números.</p>
   <div class="bp-cols">
     <div class="bp-card">
       <h3>⏳ Los 5 que más sorteos llevan sin salir</h3>
       <ol class="bp-lista">
-        <li><a class="bp-num" href="numero-27.html" title="Número 27: atraso y estadísticas">27</a><span class="bp-det">38 sorteos sin salir<small>Última vez: 23/11/2026 (concurso 12545)</small></span></li>
-        <li><a class="bp-num" href="numero-19.html" title="Número 19: atraso y estadísticas">19</a><span class="bp-det">17 sorteos sin salir<small>Última vez: 03/12/2026 (concurso 12566)</small></span></li>
-        <li><a class="bp-num" href="numero-12.html" title="Número 12: atraso y estadísticas">12</a><span class="bp-det">13 sorteos sin salir<small>Última vez: 05/12/2026 (concurso 12570)</small></span></li>
-        <li><a class="bp-num" href="numero-25.html" title="Número 25: atraso y estadísticas">25</a><span class="bp-det">12 sorteos sin salir<small>Última vez: 06/12/2026 (concurso 12571)</small></span></li>
-        <li><a class="bp-num" href="numero-16.html" title="Número 16: atraso y estadísticas">16</a><span class="bp-det">11 sorteos sin salir<small>Última vez: 06/12/2026 (concurso 12572)</small></span></li>
+        <li><a class="bp-num" href="numero-27.html" title="Número 27: atraso y estadísticas">27</a><span class="bp-det">39 sorteos sin salir<small>Última vez: 23/11/2026 (concurso 12545)</small></span></li>
+        <li><a class="bp-num" href="numero-19.html" title="Número 19: atraso y estadísticas">19</a><span class="bp-det">18 sorteos sin salir<small>Última vez: 03/12/2026 (concurso 12566)</small></span></li>
+        <li><a class="bp-num" href="numero-12.html" title="Número 12: atraso y estadísticas">12</a><span class="bp-det">14 sorteos sin salir<small>Última vez: 05/12/2026 (concurso 12570)</small></span></li>
+        <li><a class="bp-num" href="numero-25.html" title="Número 25: atraso y estadísticas">25</a><span class="bp-det">13 sorteos sin salir<small>Última vez: 06/12/2026 (concurso 12571)</small></span></li>
+        <li><a class="bp-num" href="numero-16.html" title="Número 16: atraso y estadísticas">16</a><span class="bp-det">12 sorteos sin salir<small>Última vez: 06/12/2026 (concurso 12572)</small></span></li>
       </ol>
     </div>
     <div class="bp-card">
@@ -263,8 +272,8 @@ a.bp-num{text-decoration:none;}
       <ol class="bp-lista">
         <li><a class="bp-num" href="numero-35.html" title="Número 35: atraso y estadísticas">35</a><span class="bp-det">1,532 veces en el historial</span></li>
         <li><a class="bp-num" href="numero-7.html" title="Número 7: atraso y estadísticas">07</a><span class="bp-det">1,527 veces en el historial</span></li>
+        <li><a class="bp-num" href="numero-1.html" title="Número 1: atraso y estadísticas">01</a><span class="bp-det">1,526 veces en el historial</span></li>
         <li><a class="bp-num" href="numero-16.html" title="Número 16: atraso y estadísticas">16</a><span class="bp-det">1,525 veces en el historial</span></li>
-        <li><a class="bp-num" href="numero-1.html" title="Número 1: atraso y estadísticas">01</a><span class="bp-det">1,525 veces en el historial</span></li>
         <li><a class="bp-num" href="numero-10.html" title="Número 10: atraso y estadísticas">10</a><span class="bp-det">1,524 veces en el historial</span></li>
       </ol>
     </div>
@@ -377,6 +386,7 @@ function limpiarFiltrosCruzados(){document.getElementById('tituloPares').innerHT
 </script>
 <script>
 (function(){
+  function FF(f){ return f; }
   const TEXTO_CARGANDO = 'Actualizando…';
   const TEXTO_ERROR = 'No se pudo cargar la información. Intenta recargar la página.';
   const DB_NOMBRE = 'estadisticasCache';
@@ -430,7 +440,7 @@ function limpiarFiltrosCruzados(){document.getElementById('tituloPares').innerHT
       const numStr = String(u.numero).padStart(2, '0');
       html += '<tr data-total="'+u.totales+'" data-distancia="'+u.distancia+'">'
         + '<td><b class="clickable-num" onclick="filtrarPorNumero(\''+numStr+'\')" title="Filtrar por el número \' + numStr + \'">'+numStr+'</b></td>'
-        + '<td>'+u.totales+'</td><td>'+u.fecha+'</td><td>'+u.concurso+'</td>'
+        + '<td>'+u.totales+'</td><td>'+FF(u.fecha)+'</td><td>'+u.concurso+'</td>'
         + '<td class="distancia-bold">'+u.distancia+'</td>'
         + '<td><button class="btn-grafica" title="Buscar el número \' + numStr + \' en todo el historial" onclick="event.stopPropagation(); buscarSeleccionHistorial(\''+numStr+'\')">🔍 Buscar</button></td>'
         + '</tr>';
@@ -468,7 +478,7 @@ function limpiarFiltrosCruzados(){document.getElementById('tituloPares').innerHT
       html += '<tr class="clickable-row" onclick="filtrarPorPar(\''+p1+'\', \''+p2+'\')" title="Filtrar por el par \' + p1 + \' y \' + p2 + \'" data-total="'+p.total+'" data-distancia="'+p.distancia+'">'
         + '<td><b>'+p1+'</b></td><td><b>'+p2+'</b></td>'
         + '<td>'+p.posicion1+'</td><td>'+p.posicion2+'</td><td>'+p.total+'</td>'
-        + '<td class="distancia-bold">'+p.distancia+'</td><td>'+p.fecha+'</td><td>'+p.concurso+'</td>'
+        + '<td class="distancia-bold">'+p.distancia+'</td><td>'+FF(p.fecha)+'</td><td>'+p.concurso+'</td>'
         + '<td style="white-space:nowrap">'+(SEG_ON?'<button class="btn-grafica btn-seguir" title="'+TSEG.tip+'" onclick="event.stopPropagation(); seguirCombinacion(\'par\',\''+p1+','+p2+'\', this)">'+TSEG.guardar+'</button> ':'')+'<button class="btn-grafica" title="Buscar el par \' + p1 + \' y \' + p2 + \' en todo el historial" onclick="event.stopPropagation(); buscarSeleccionHistorial(\''+p1+','+p2+'\',\''+p.posicion1+','+p.posicion2+'\')">🔍 Buscar</button></td>'
         + '</tr>';
     });
@@ -486,7 +496,7 @@ function limpiarFiltrosCruzados(){document.getElementById('tituloPares').innerHT
       html += '<tr class="clickable-row" onclick="filtrarPorTercia(\''+n1+'\', \''+n2+'\', \''+n3+'\')" title="Filtrar por la tercia \' + n1 + \', \' + n2 + \' y \' + n3 + \'" data-total="'+t.total+'" data-distancia="'+t.distancia+'">'
         + '<td><b>'+n1+'</b></td><td><b>'+n2+'</b></td><td><b>'+n3+'</b></td>'
         + '<td>'+t.posicion1+'</td><td>'+t.posicion2+'</td><td>'+t.posicion3+'</td><td>'+t.total+'</td>'
-        + '<td class="distancia-bold">'+t.distancia+'</td><td>'+t.fecha+'</td><td>'+t.concurso+'</td>'
+        + '<td class="distancia-bold">'+t.distancia+'</td><td>'+FF(t.fecha)+'</td><td>'+t.concurso+'</td>'
         + '<td style="white-space:nowrap">'+(SEG_ON?'<button class="btn-grafica btn-seguir" title="'+TSEG.tip+'" onclick="event.stopPropagation(); seguirCombinacion(\'tercia\',\''+n1+','+n2+','+n3+'\', this)">'+TSEG.guardar+'</button> ':'')+'<button class="btn-grafica" title="Buscar la tercia \' + n1 + \', \' + n2 + \' y \' + n3 + \' en todo el historial" onclick="event.stopPropagation(); buscarSeleccionHistorial(\''+n1+','+n2+','+n3+'\',\''+t.posicion1+','+t.posicion2+','+t.posicion3+'\')">🔍 Buscar</button></td>'
         + '</tr>';
     });

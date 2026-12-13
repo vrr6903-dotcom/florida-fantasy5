@@ -59,7 +59,7 @@
   <a class="tab-btn-estadisticas activo" href="buscar.html">🔍 Busca tus números</a>
   <a class="tab-btn-estadisticas" href="analiza-tu-numero.html">🔢 Analiza tu número</a>
   <a class="tab-btn-estadisticas" href="comprueba.html">🎯 Comprueba tu combinación</a>
-  <a class="tab-btn-estadisticas" href="descargas.html">📥 Descargas</a>
+  <a class="tab-btn-estadisticas" href="descargas.html">📥 Descargas Excel</a>
 </div>
 <style>
 .ayuda-pestana { margin:0 0 16px; }
@@ -120,6 +120,7 @@
 <span style="display:block; margin-top:8px; font-size:0.85rem; font-weight:normal;"><a href="acerca.html" style="color:#2563eb;">Acerca de</a> · <a href="privacidad.html" style="color:#2563eb;">Privacidad</a> · <a href="contacto.html" style="color:#2563eb;">Contacto</a></span>
 </div>
 <script>
+  function FF(f){ return f; }
 var historialCacheJSON = null;
 async function cargarHistorialJSON() {
   if (historialCacheJSON) return historialCacheJSON;
@@ -170,7 +171,7 @@ async function buscarEnHistorial() {
       const marcar = pos ? numeros.some(function(m, i){ return m === n && (!(pos[i] > 0) || pos[i] - 1 === k); }) : numeros.indexOf(n) !== -1;
       celdas += '<td>' + (marcar ? '<span class="badge-numero-verde">' + n + '</span>' : n) + '</td>';
     });
-    filas += '<tr><td>' + s.concurso + '</td>' + celdas + '<td>' + s.fecha + '</td></tr>';
+    filas += '<tr><td>' + s.concurso + '</td>' + celdas + '<td>' + FF(s.fecha) + '</td></tr>';
   });
   tbody.innerHTML = filas;
   if (encontrados.length > LIMITE) {

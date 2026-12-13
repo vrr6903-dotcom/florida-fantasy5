@@ -59,7 +59,7 @@
   <a class="tab-btn-estadisticas" href="buscar.html">🔍 Busca tus números</a>
   <a class="tab-btn-estadisticas" href="analiza-tu-numero.html">🔢 Analiza tu número</a>
   <a class="tab-btn-estadisticas activo" href="comprueba.html">🎯 Comprueba tu combinación</a>
-  <a class="tab-btn-estadisticas" href="descargas.html">📥 Descargas</a>
+  <a class="tab-btn-estadisticas" href="descargas.html">📥 Descargas Excel</a>
 </div>
 <style>
 .ayuda-pestana { margin:0 0 16px; }
@@ -149,6 +149,7 @@
 <span style="display:block; margin-top:8px; font-size:0.85rem; font-weight:normal;"><a href="acerca.html" style="color:#2563eb;">Acerca de</a> · <a href="privacidad.html" style="color:#2563eb;">Privacidad</a> · <a href="contacto.html" style="color:#2563eb;">Contacto</a></span>
 </div>
 <script>
+  function FF(f){ return f; }
 var historialCacheJSON = null;
 async function cargarHistorialJSON() {
   if (historialCacheJSON) return historialCacheJSON;
@@ -228,7 +229,7 @@ var cmpPremiosCache = null;
 async function cmpCargarPremios(){
   if (cmpPremiosCache) return cmpPremiosCache;
   var mapa = {}, primero = null;
-  try { var r = await fetch('premios.json'); var a = await r.json(); a.forEach(function(x){ mapa[x.c] = x.p; if (primero === null || x.c < primero) primero = x.c; }); } catch (e) {}
+  try { var r = await fetch('premios.json', { cache: 'no-cache' }); var a = await r.json(); a.forEach(function(x){ mapa[x.c] = x.p; if (primero === null || x.c < primero) primero = x.c; }); } catch (e) {}
   cmpPremiosCache = { mapa: mapa, primero: primero };
   return cmpPremiosCache;
 }
@@ -259,8 +260,8 @@ async function cmpComprobar(){
   var h = '<div class="cmp-resumen">' + titular + '</div>';
   h += '<div class="cmp-tiles">' +
        '<div class="cmp-tile"><span class="v">' + tot + '</span><span class="l">' + T.sorteos + '</span></div>' +
-       '<div class="cmp-tile"><span class="v">' + datos[0].fecha + '</span><span class="l">' + T.desde + '</span></div>' +
-       '<div class="cmp-tile"><span class="v">' + datos[tot - 1].fecha + '</span><span class="l">' + T.hasta + '</span></div></div>';
+       '<div class="cmp-tile"><span class="v">' + FF(datos[0].fecha) + '</span><span class="l">' + T.desde + '</span></div>' +
+       '<div class="cmp-tile"><span class="v">' + FF(datos[tot - 1].fecha) + '</span><span class="l">' + T.hasta + '</span></div></div>';
   var pr = null, porNivel = null, totalCent = 0, conDatos = 0;
   if (CMP_PREMIOS && k === CMP_POR_SORTEO) {
     pr = await cmpCargarPremios();
@@ -295,7 +296,7 @@ async function cmpComprobar(){
     var rec = completos.slice().reverse().slice(0, 10), fc = '';
     rec.forEach(function(s){
       var celdas = s.numeros.map(function(n){ return '<td>' + (cmpSel.indexOf(n) !== -1 ? '<span class="badge-numero-verde">' + cmpPad(n) + '</span>' : cmpPad(n)) + '</td>'; }).join('');
-      fc += '<tr><td>' + s.concurso + '</td>' + celdas + '<td>' + s.fecha + '</td></tr>';
+      fc += '<tr><td>' + s.concurso + '</td>' + celdas + '<td>' + FF(s.fecha) + '</td></tr>';
     });
     var cab = ''; for (var c = 1; c <= CMP_POR_SORTEO; c++) cab += '<th>R' + c + '</th>';
     h += '<p class="cmp-h">' + T.completosTitulo + '</p><table class="cmp-tabla"><thead><tr><th>' + T.concurso + '</th>' + cab + '<th>' + T.fecha + '</th></tr></thead><tbody>' + fc + '</tbody></table>';

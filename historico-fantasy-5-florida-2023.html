@@ -784,7 +784,7 @@ a.cc-esfera{text-decoration:none;}
 <script>
 (function(){
   function z(n){return (n<10?'0':'')+n;}
-  fetch('ultimos.json').then(function(r){return r.json();}).then(function(d){
+  fetch('ultimos.json', { cache: 'no-cache' }).then(function(r){return r.json();}).then(function(d){
     var s=document.getElementById('hoySorteos'),h='';
     (d.sorteos||[]).forEach(function(x){
       h+='<div class="hoy-s"><span class="t">'+x.t+' · Concurso '+x.c+' · '+x.f+'</span><span class="hoy-e">'+x.n.map(function(n){return '<span>'+z(n)+'</span>';}).join('')+'</span></div>';

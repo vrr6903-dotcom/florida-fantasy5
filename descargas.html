@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Descargas gratis: histórico, números, pares y tríos | Fantasy 5 Florida</title>
-<meta name="description" content="Descarga gratis el histórico de Fantasy 5 Florida y las tablas de números, pares y tríos en Excel, Google Sheets o CSV. Datos históricos.">
+<title>Descargas gratis para Excel: histórico, números, posiciones, pares y tríos | Fantasy 5 Florida</title>
+<meta name="description" content="Descarga gratis el histórico de Fantasy 5 Florida y las tablas de números, posiciones, pares y tríos en Excel, Google Sheets o CSV. Datos históricos.">
 <link rel="canonical" href="https://fantasy5florida.online/descargas.html">
 <link rel="stylesheet" href="estilos.css">
 <style>
@@ -59,7 +59,7 @@
   <a class="tab-btn-estadisticas" href="buscar.html">🔍 Busca tus números</a>
   <a class="tab-btn-estadisticas" href="analiza-tu-numero.html">🔢 Analiza tu número</a>
   <a class="tab-btn-estadisticas" href="comprueba.html">🎯 Comprueba tu combinación</a>
-  <a class="tab-btn-estadisticas activo" href="descargas.html">📥 Descargas</a>
+  <a class="tab-btn-estadisticas activo" href="descargas.html">📥 Descargas Excel</a>
 </div>
 <style>
 .ayuda-pestana { margin:0 0 16px; }
@@ -76,7 +76,7 @@
   <summary>💡 ¿Cómo usar esta pestaña?</summary>
   <div class="ayuda-contenido">
     <ul>
-      <li>Aquí están juntos todos los archivos para descargar: el <b>histórico completo</b> y las tablas de <b>números</b>, <b>pares</b> y <b>tríos</b>.</li>
+      <li>Aquí están juntos todos los archivos para descargar: el <b>histórico completo</b> y las tablas de <b>números</b>, <b>posiciones</b>, <b>pares</b> y <b>tríos</b>.</li>
       <li>Toca <b>Descargar CSV</b> en la tarjeta que te interese. El archivo se abre en <b>Excel</b> o <b>Google Sheets</b>.</li>
       <li>En Excel, haz doble clic en el archivo. Si todo sale en una sola columna, usa <i>Datos → Desde texto/CSV</i> y elige la coma como delimitador. En Google Sheets: <i>Archivo → Importar → Subir</i>.</li>
       <li>Los archivos se actualizan cada vez que se publica un sorteo nuevo.</li>
@@ -85,7 +85,8 @@
   </div>
 </details>
 <script>(function(){var d=document.getElementById('ayudaPestana');if(!d)return;try{var k='ayudaVista_'+d.getAttribute('data-pestana');if(false&&!localStorage.getItem(k)){d.open=true;localStorage.setItem(k,'1');}}catch(e){}})();</script>
-<div style="margin:0 0 12px;"><h1 style="font-size:1.3rem;margin:0 0 4px;color:#1e293b;">Descarga gratis los datos de Fantasy 5 Florida</h1><p style="margin:0;color:#475569;font-size:0.93rem;line-height:1.5;">Baja el histórico de Fantasy 5 Florida y las tablas de números, pares y tríos en <b>Excel, Google Sheets o CSV</b>, gratis y sin registrarte. Son datos históricos y se actualizan con cada sorteo.</p></div>
+<div style="margin:0 0 12px;"><h1 style="font-size:1.3rem;margin:0 0 4px;color:#1e293b;">Descarga gratis los datos de Fantasy 5 Florida para Excel</h1><p style="margin:0;color:#475569;font-size:0.93rem;line-height:1.5;">Baja el histórico de Fantasy 5 Florida y las tablas de números, posiciones, pares y tríos en <b>Excel, Google Sheets o CSV</b>, gratis y sin registrarte. Son datos históricos y se actualizan con cada sorteo.</p></div>
+<p class="dsc-dato" style="margin:0 0 12px;font-weight:600;color:#166534;">✅ Actualizado hasta el sorteo del 12 de diciembre de 2026 · 10,645 sorteos desde 2001.</p>
 <style>
 .dsc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:0 0 18px; }
 .dsc-card { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:16px; box-shadow:0 2px 8px rgba(0,0,0,0.06); display:flex; flex-direction:column; gap:8px; }
@@ -101,9 +102,9 @@
   <div class="dsc-card">
     <h2>Histórico completo</h2>
     <p>Todos los resultados de Fantasy 5 Florida, sorteo por sorteo, con fecha y tipo de sorteo.</p>
-    <span class="dsc-dato">historial.csv · ~394 KB · 10644 concursos</span>
+    <span class="dsc-dato">historial.csv · ~394 KB · 10645 concursos</span>
     <div class="dsc-acciones">
-      <a class="dsc-btn" href="historial.csv" download>⬇️ Descargar CSV</a>
+      <a class="dsc-btn" href="historial.csv" download onclick="try{if(window.gtag){gtag('event','descarga_csv',{archivo:'historial.csv'});}if(window.clarity){clarity('event','descarga_csv');clarity('set','descarga','historial.csv');}}catch(e){}">⬇️ Descargar CSV</a>
       <a class="dsc-mas" href="descargar-historial-csv.html">Ver detalles →</a>
     </div>
   </div>
@@ -112,7 +113,7 @@
     <p>Cada número con las veces que ha salido, su atraso y la última vez que salió.</p>
     <span class="dsc-dato">unos.csv · ~1 KB · 36 números</span>
     <div class="dsc-acciones">
-      <a class="dsc-btn" href="unos.csv" download>⬇️ Descargar CSV</a>
+      <a class="dsc-btn" href="unos.csv" download onclick="try{if(window.gtag){gtag('event','descarga_csv',{archivo:'unos.csv'});}if(window.clarity){clarity('event','descarga_csv');clarity('set','descarga','unos.csv');}}catch(e){}">⬇️ Descargar CSV</a>
       <a class="dsc-mas" href="descargar-unos-csv.html">Ver detalles →</a>
     </div>
   </div>
@@ -121,7 +122,7 @@
     <p>Cada combinación de dos números, con su detalle por posición, veces que ha salido y atraso.</p>
     <span class="dsc-dato">pares.csv · ~172 KB · 5304 filas</span>
     <div class="dsc-acciones">
-      <a class="dsc-btn" href="pares.csv" download>⬇️ Descargar CSV</a>
+      <a class="dsc-btn" href="pares.csv" download onclick="try{if(window.gtag){gtag('event','descarga_csv',{archivo:'pares.csv'});}if(window.clarity){clarity('event','descarga_csv');clarity('set','descarga','pares.csv');}}catch(e){}">⬇️ Descargar CSV</a>
       <a class="dsc-mas" href="descargar-pares-csv.html">Ver detalles →</a>
     </div>
   </div>
@@ -130,7 +131,7 @@
     <p>Cada combinación de tres números (los que han salido al menos 15 veces), con su detalle por posición y atraso.</p>
     <span class="dsc-dato">tercias.csv · ~144 KB · 3853 filas</span>
     <div class="dsc-acciones">
-      <a class="dsc-btn" href="tercias.csv" download>⬇️ Descargar CSV</a>
+      <a class="dsc-btn" href="tercias.csv" download onclick="try{if(window.gtag){gtag('event','descarga_csv',{archivo:'tercias.csv'});}if(window.clarity){clarity('event','descarga_csv');clarity('set','descarga','tercias.csv');}}catch(e){}">⬇️ Descargar CSV</a>
       <a class="dsc-mas" href="descargar-trios-csv.html">Ver detalles →</a>
     </div>
   </div>
